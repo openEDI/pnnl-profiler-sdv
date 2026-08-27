@@ -10,6 +10,8 @@ from .plotting import (
     plot_distribution_comparison,
     plot_metrics_summary,
     plot_profile_comparison,
+    plot_profile_side_by_side,
+    plot_tsne_comparison,
 )
 from .schemas import (
     ComponentParameters,
@@ -129,7 +131,9 @@ class ModelProfiler:
             # Generate individual diagnostic plots
             if self.config.plot_results:
                 cmp_plot_path = plots_dir / f"compare_{ext.name}.png"
+                sbs_plot_path = plots_dir / f"side_by_side_{ext.name}.png"
                 dist_plot_path = plots_dir / f"dist_{ext.name}.png"
+                tsne_plot_path = plots_dir / f"tsne_{ext.name}.png"
 
                 plot_profile_comparison(
                     real_series=ext.raw_series,
@@ -137,13 +141,34 @@ class ModelProfiler:
                     profile_name=ext.name,
                     output_path=cmp_plot_path,
                 )
+                plot_profile_side_by_side(
+                    real_series=ext.raw_series,
+                    synth_series=synth_series,
+                    profile_name=ext.name,
+                    output_path=sbs_plot_path,
+                    window_size=self.config.synthesizer_spec.sequence_length,
+                )
                 plot_distribution_comparison(
                     real_series=ext.raw_series,
                     synth_series=synth_series,
                     profile_name=ext.name,
                     output_path=dist_plot_path,
                 )
-                generated_files.extend([str(cmp_plot_path), str(dist_plot_path)])
+                plot_tsne_comparison(
+                    real_series=ext.raw_series,
+                    synth_series=synth_series,
+                    profile_name=ext.name,
+                    output_path=tsne_plot_path,
+                    window_size=self.config.synthesizer_spec.sequence_length,
+                )
+                generated_files.extend(
+                    [
+                        str(cmp_plot_path),
+                        str(sbs_plot_path),
+                        str(dist_plot_path),
+                        str(tsne_plot_path),
+                    ]
+                )
 
             res = SynthesizedProfileResult(
                 profile_name=ext.name,

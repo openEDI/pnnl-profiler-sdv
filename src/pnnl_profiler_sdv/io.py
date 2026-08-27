@@ -50,7 +50,9 @@ def prepare_output_directory(
                 content = item.read_text(encoding="utf-8", errors="ignore")
                 # Normalize legacy parameter aliases and deprecated syntax
                 content_fixed = re.sub(r"\bkvarlimit\s*=", "kvarMax=", content, flags=re.IGNORECASE)
-                content_fixed = re.sub(r"\bVV_RefReactivePower\s*=", "RefReactivePower=", content_fixed, flags=re.IGNORECASE)
+                content_fixed = re.sub(
+                    r"\bVV_RefReactivePower\s*=", "RefReactivePower=", content_fixed, flags=re.IGNORECASE
+                )
                 dest_item.write_text(content_fixed, encoding="utf-8")
             else:
                 shutil.copy2(item, dest_item)
