@@ -1,23 +1,111 @@
-[project]
-name = "profilier"
-version = "0.1.0"
-description = ""
-authors = [
-    {name = "Tylores",email = "tylor.slay@gmail.com"}
-]
-readme = "README.md"
-requires-python = "<3.14, >=3.11"
-dependencies = [
-    "sdv>=1.27.0",
-    "jupyter",
-    "seaborn",
-    "matplotlib",
-    "numpy",
-    "pandas",
-    'OpenDSSDirect.py >= 0.9.4',
-]
-
-
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pnnl-profiler-sdv"
+version = "0.1.0"
+description = "Preprocessing component for OpenDSS network model profile extraction and synthetic profile generation using SDV"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "PNNL" }
+]
+keywords = ["oedisi", "opendss", "sdv", "synthetic-data", "timegan", "power-systems", "distribution", "load-profiles"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "opendssdirect-py>=0.9.0",
+    "sdv>=1.27.0",
+    "pydantic>=2.0",
+    "pandas>=2.0",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.7.0",
+    "pre-commit>=3.0",
+]
+
+[project.scripts]
+pnnl-profiler-sdv = "pnnl_profiler_sdv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pnnl_profiler_sdv*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+log_cli = true
+log_cli_level = "INFO"
+addopts = [
+    "--verbose",
+    "--strict-markers",
+]
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks tests as integration tests",
+]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+follow_imports = "skip"
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+no_implicit_reexport = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+warn_untyped_fields = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "D",   # pydocstyle
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+ignore = [
+    "D203", "D213",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
