@@ -1,0 +1,28 @@
+{
+  "name": "control_feeder_sdv_profiling",
+  "model_dir": "/home/tslay/dev/oedisi-components/build/control_feeder/opendss",
+  "master_file": "Master.dss",
+  "profile_dir": "/home/tslay/dev/oedisi-components/build/control_feeder/profiles",
+  "output_dir": "outputs/control_feeder_synthetic",
+  "in_place": false,
+  "synthesizer_spec": {
+    "synthesizer_type": "PARSynthesizer",
+    "epochs": 10,
+    "sequence_length": 96,
+    "enforce_min_max_values": true
+  },
+  "profile_filter": {
+    "group_by": "loadshape",
+    "selected_profiles": [
+      "res_kw_5356_pu",
+      "com_kw_19494_pu",
+      "res_kw_1143_pu"
+    ],
+    "scaling_factor": 1.0,
+    "clip_negative": true,
+    "sample_start_idx": 0,
+    "sample_length": 672
+  },
+  "evaluate_metrics": true,
+  "plot_results": true
+}
